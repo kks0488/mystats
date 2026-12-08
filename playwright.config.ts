@@ -26,7 +26,7 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   webServer: {
-    command: `VITE_SUPABASE_URL=${e2eSupabaseUrl} VITE_SUPABASE_ANON_KEY=${e2eSupabaseAnonKey} VITE_CLOUD_OAUTH_PROVIDERS=${e2eOauthProviders} npm run dev -- --host 127.0.0.1 --strictPort --port ${port}`,
+    command: `VITE_CLOUD_SYNC=on VITE_SUPABASE_URL=${e2eSupabaseUrl} VITE_SUPABASE_ANON_KEY=${e2eSupabaseAnonKey} VITE_CLOUD_OAUTH_PROVIDERS=${e2eOauthProviders} npm run dev -- --host 127.0.0.1 --strictPort --port ${port}`,
     url: `http://127.0.0.1:${port}`,
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,

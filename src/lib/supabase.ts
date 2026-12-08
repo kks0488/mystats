@@ -34,6 +34,8 @@ export function isLikelySupabaseServiceRoleKey(key: string): boolean {
 }
 
 export function isSupabaseConfigured(): boolean {
+  if (import.meta.env.VITE_CLOUD_SYNC === 'off') return false;
+
   const url = import.meta.env.VITE_SUPABASE_URL;
   const key = import.meta.env.VITE_SUPABASE_ANON_KEY;
   if (!url || !key) return false;

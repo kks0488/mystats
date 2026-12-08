@@ -75,6 +75,8 @@ npm run dev        # http://localhost:5178
 
 Requires Node.js 20 or later. No `.env` is needed to start; see [`.env.example`](.env.example) for the optional cloud sync, memU server and Sentry settings.
 
+Set `VITE_CLOUD_SYNC=off` before `npm run build` to disable cloud sync and hide its sign-in options on a demo with an unavailable Supabase backend.
+
 ## Screenshots
 
 <p align="center">

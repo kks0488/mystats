@@ -71,18 +71,10 @@ test('strategy: shows apiKeyRequired when AI is not configured', async ({ page }
   await expect(page.getByText('Add an API key in Dashboard to enable AI features.')).toBeVisible();
 });
 
-test('settings: cloud card explains when Supabase is not configured', async ({ page }) => {
+test('settings: Google sign-in is available when Supabase is configured', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Settings' }).click();
   await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
 
-  const notConfigured = page.getByText(/Cloud Sync is not configured\./);
-  if ((await notConfigured.count()) > 0) {
-    await expect(notConfigured).toBeVisible();
-    return;
-  }
-
-  await expect(
-    page.getByText(/Sign in with Google|Signed in as|Enable Cloud Sync/i)
-  ).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Sign in with Google' })).toBeEnabled();
 });

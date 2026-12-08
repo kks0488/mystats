@@ -3,6 +3,7 @@ import { Settings2 } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import { getDB } from '../db/db';
 import { getFallbackStorageMode } from '../db/fallback';
+import { isSupabaseConfigured } from '../lib/supabase';
 import { AISettingsCard } from './settings/AISettingsCard';
 import { CloudSyncCard } from './settings/CloudSyncCard';
 import { DataManagementCard } from './settings/DataManagementCard';
@@ -52,7 +53,7 @@ export const Settings = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <AISettingsCard />
-        <CloudSyncCard />
+        {isSupabaseConfigured() && <CloudSyncCard />}
         <MemuSettingsCard />
         <DataManagementCard onRefreshStorageMode={refreshStorageMode} />
       </div>

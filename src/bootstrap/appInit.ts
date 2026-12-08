@@ -1,11 +1,7 @@
 import { migrateData, recoverFromMirror } from '@/db/db';
-import { getSupabaseClient } from '@/lib/supabase';
+import { getSupabaseClient, isSupabaseConfigured } from '@/lib/supabase';
 
 const CLOUD_SYNC_CONFIG_KEY = 'MYSTATS_CLOUD_SYNC_CONFIG_V1';
-
-function isSupabaseEnvConfigured(): boolean {
-  return Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY);
-}
 
 function hasAuthFragment(hash: string): boolean {
   return /access_token=|refresh_token=|provider_token=|expires_in=|token_type=/.test(hash);
@@ -18,7 +14,6 @@ async function maybeInitSentry(): Promise<void> {
 }
 
 async function maybeHandleOAuthRedirectHash(): Promise<void> {
-  if (!isSupabaseEnvConfigured()) return;
   const supabase = getSupabaseClient();
   const hash = window.location.hash || '';
   if (!supabase || !hasAuthFragment(hash)) return;
@@ -39,7 +34,7 @@ export async function bootstrapAppInfra(): Promise<void> {
 }
 
 export async function startCloudSyncIfEnabled(): Promise<() => void> {
-  if (!isSupabaseEnvConfigured()) return () => {};
+  if (!isSupabaseConfigured()) return () => {};
 
   let enabled = false;
   try {
