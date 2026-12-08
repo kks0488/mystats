@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.11] - 2026-12-08
+
+### Changed
+- Cloud Sync and its sign-in options are hidden when sync is not configured or `VITE_CLOUD_SYNC=off` is set at build time. The public demo now builds with sync off because its Supabase backend is unavailable (#21).
+
 ## [1.2.10] - 2026-02-02
 
 ### Changed
