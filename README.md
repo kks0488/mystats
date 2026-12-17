@@ -10,7 +10,7 @@
 
 <p align="center">
   A local-first AI journal and career strategy app that runs in your browser.<br>
-  Bring your own key for Gemini, OpenAI, Claude or Grok. Your entries stay on your device.
+  Bring your own key for Gemini, OpenAI, Claude or Grok. Your entries are stored in your browser and sent to your chosen AI only when you run an analysis.
 </p>
 
 <p align="center">

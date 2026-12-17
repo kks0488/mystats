@@ -10,7 +10,7 @@
 
 <p align="center">
   브라우저에서 돌아가는 로컬 우선 AI 일기 · 커리어 전략 앱입니다.<br>
-  Gemini, OpenAI, Claude, Grok 중 내 API 키를 넣어 쓰고, 기록은 내 기기에 남습니다.
+  Gemini, OpenAI, Claude, Grok 중 내 API 키를 넣어 쓰며, 기록은 내 브라우저에 저장되고 AI 분석할 때만 고른 AI로 전송됩니다.
 </p>
 
 <p align="center">
