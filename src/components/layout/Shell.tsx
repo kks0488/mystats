@@ -9,7 +9,7 @@ import {
   Menu,
   X
 } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useOutlet } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../../hooks/useLanguage';
@@ -41,7 +41,10 @@ const NavItem = ({ to, icon, label, active, onClick }: NavItemProps) => (
   </Link>
 );
 
-export const Shell = ({ children }: { children: React.ReactNode }) => {
+export const Shell = () => {
+  // Keep the exiting page's own outlet until its animation finishes.
+  // A live <Outlet /> would mount the new editor twice and discard early typing.
+  const outlet = useOutlet();
   const location = useLocation();
   const { t } = useLanguage();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -130,7 +133,7 @@ export const Shell = ({ children }: { children: React.ReactNode }) => {
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
           >
-            {children}
+            {outlet}
           </motion.div>
         </AnimatePresence>
       </main>

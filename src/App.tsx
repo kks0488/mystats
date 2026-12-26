@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Shell } from './components/layout/Shell';
 import { LanguageProvider } from './lib/LanguageProvider';
 import { useEffect, Suspense, lazy } from 'react';
@@ -64,7 +64,7 @@ function App() {
       <PwaUpdatePrompt />
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Shell><Outlet /></Shell>}>
+          <Route path="/" element={<Shell />}>
             <Route index element={<Suspense fallback={pageFallback}><Home /></Suspense>} />
             <Route path="journal" element={<Suspense fallback={pageFallback}><Journal /></Suspense>} />
             <Route path="profile" element={<Suspense fallback={pageFallback}><Profile /></Suspense>} />

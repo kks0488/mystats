@@ -44,11 +44,14 @@ test('backup: legacy `entries` format can be restored', async ({ page }, testInf
 
   const resetButton = page.getByRole('button', { name: 'Reset DB' });
   await resetButton.scrollIntoViewIfNeeded();
-  await resetButton.click();
+  // The old Settings heading can still be visible while deletion is pending.
+  await Promise.all([page.waitForEvent('load', { timeout: 8000 }), resetButton.click()]);
   await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
 
   const fileInput = page.locator('#import-upload');
+  const imported = page.waitForEvent('dialog', dialog => dialog.type() === 'alert');
   await fileInput.setInputFiles(legacyPath);
+  await imported;
 
   await page.getByRole('link', { name: 'Journal' }).click();
   await expect(page.getByRole('heading', { name: 'Journal' })).toBeVisible();

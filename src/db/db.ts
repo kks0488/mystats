@@ -194,17 +194,19 @@ export const initDB = async () => {
   });
 
   try {
-    const db = await Promise.race([openPromise, timeoutPromise]);
+    let db = await Promise.race([openPromise, timeoutPromise]);
     if (!hasAllStores(db)) {
       console.warn('[DB] Missing stores detected. Forcing schema upgrade.');
       const nextVersion = db.version + 1;
       db.close();
-      return await openDB<MyStatsDB>(DB_NAME, nextVersion, {
+      db = await openDB<MyStatsDB>(DB_NAME, nextVersion, {
         upgrade(upgradeDb) {
           ensureStores(upgradeDb);
         },
       });
     }
+    // Yield idle connections when a reset or schema upgrade is requested.
+    db.addEventListener('versionchange', () => db.close(), { once: true });
     return db;
   } finally {
     if (timeoutId) {

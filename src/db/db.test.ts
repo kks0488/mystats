@@ -49,6 +49,7 @@ function createFakeDb(options?: { version?: number; stores?: FakeStoreName[] }) 
   const db = {
     version: options?.version ?? DB_VERSION,
     close: vi.fn(),
+    addEventListener: vi.fn(),
     objectStoreNames: createObjectStoreNames(storeNames),
     transaction: vi.fn(() => ({
       objectStore: (name: FakeStoreName) => {
@@ -80,6 +81,17 @@ beforeEach(() => {
 });
 
 describe('db/initDB', () => {
+  it('releases the connection on reset or upgrade', async () => {
+    const { db } = createFakeDb();
+    openDBMock.mockResolvedValue(db);
+    await initDB();
+    expect(db.close).not.toHaveBeenCalled();
+    const [event, close] = db.addEventListener.mock.calls[0];
+    expect(event).toBe('versionchange');
+    close();
+    expect(db.close).toHaveBeenCalledOnce();
+  });
+
   it('falls back to open existing DB version on VersionError', async () => {
     const { db } = createFakeDb();
     openDBMock.mockImplementation(async (name: string, version?: number) => {

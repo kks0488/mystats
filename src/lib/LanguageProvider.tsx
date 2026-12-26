@@ -6,11 +6,11 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     const [language, setLanguageState] = useState<Language>(() => {
         let saved: string | null = null;
         try { saved = localStorage.getItem('app_lang'); } catch { /* private mode */ }
-        return (saved as Language) || 'en';
+        return saved === 'ko' ? 'ko' : 'en';
     });
 
     useEffect(() => {
-        localStorage.setItem('app_lang', language);
+        try { localStorage.setItem('app_lang', language); } catch { /* Keep using the selected language in memory. */ }
     }, [language]);
 
     const setLanguage = (lang: Language) => {

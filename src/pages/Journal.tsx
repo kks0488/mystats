@@ -72,7 +72,7 @@ export const Journal = () => {
     const analysisRunId = useRef(0);
     const [dbNotice, setDbNotice] = useState<string | null>(null);
     const [hideDbNotice, setHideDbNotice] = useState(() => {
-        return sessionStorage.getItem('MYSTATS_HIDE_DB_NOTICE') === '1';
+        try { return sessionStorage.getItem('MYSTATS_HIDE_DB_NOTICE') === '1'; } catch { return false; }
     });
 
     const setFallbackNotice = useCallback(() => {
@@ -236,7 +236,7 @@ export const Journal = () => {
 
     const dismissDbNotice = () => {
         setHideDbNotice(true);
-        sessionStorage.setItem('MYSTATS_HIDE_DB_NOTICE', '1');
+        try { sessionStorage.setItem('MYSTATS_HIDE_DB_NOTICE', '1'); } catch { /* Dismiss for this view. */ }
     };
 
     const handleRestoreDraft = useCallback(() => {

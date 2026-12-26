@@ -111,13 +111,28 @@ test('backup: export → reset DB → import restores journal entry', async ({ p
 
   const resetButton = page.getByRole('button', { name: 'Reset DB' });
   await resetButton.scrollIntoViewIfNeeded();
-  await resetButton.click();
+  // The old Settings heading can still be visible while deletion is pending.
+  await Promise.all([page.waitForEvent('load', { timeout: 8000 }), resetButton.click()]);
   await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
 
   const fileInput = page.locator('#import-upload');
-  await fileInput.setInputFiles(backupPath);
+  const imported = page.waitForEvent('dialog', dialog => dialog.type() === 'alert');
+  await fileInput.setInputFiles({ name: 'mystats-backup.json', mimeType: 'application/json', buffer: await fs.readFile(backupPath) });
+  await imported;
 
   await page.getByRole('link', { name: 'Journal' }).click();
   await expect(page.getByRole('heading', { name: 'Journal' })).toBeVisible();
   await expect(page.locator('.journal-entry-item', { hasText: entryText })).toBeVisible();
+});
+
+test('journal: typing immediately after navigation survives the transition', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Journal' }).click();
+  const editor = page.locator('textarea').first();
+  await editor.fill('early input');
+  // The draft timer only fires if the same editor stays mounted.
+  await expect.poll(() => page.evaluate(() =>
+    JSON.parse(localStorage.getItem('MYSTATS_JOURNAL_DRAFT_V1') || '{}').content
+  )).toBe('early input');
+  await expect(editor).toHaveValue('early input');
 });
