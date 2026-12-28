@@ -195,3 +195,5 @@ Release notes: [`CHANGELOG.md`](CHANGELOG.md) · Security: [`SECURITY.md`](SECUR
 ## License
 
 [MIT](LICENSE) © Kyoungsoo Kim
+
+Made by Kyoungsoo Kim, who leads [NOICE STUDIO](https://noice.kr/en/), an architectural design studio in Seoul.
